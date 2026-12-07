@@ -1,0 +1,6 @@
+Num_Topics,Reconstruction_Error,Unique_Top10_Words,Uniqueness_Ratio
+6,129.55,57,0.95
+8,129.19,77,0.963
+10,128.87,94,0.94
+12,128.58,116,0.967
+15,128.18,138,0.92

@@ -1,0 +1,11 @@
+Topic,Label,Mean_Weight,Weight_Share_%,Dominant_Docs,Dominant_Share_%
+Topic 0,General Chat and Everyday Opinion,0.0138,14.5,3378,19.1
+Topic 8,"Politics, Law, and International Conflicts",0.0112,11.9,2615,14.8
+Topic 5,"Email, Classifieds, and Offers",0.0106,11.1,1834,10.4
+Topic 3,General Help and Polite Requests,0.0105,11.0,1568,8.9
+Topic 4,Windows and Software Applications,0.0099,10.4,1765,10.0
+Topic 6,Religion and Christian Beliefs,0.0094,9.9,1994,11.3
+Topic 7,Cryptography and Clipper Chip Policy,0.0086,9.0,1232,7.0
+Topic 2,Sports Teams and Seasons,0.0074,7.8,1512,8.6
+Topic 9,Storage Drives and Hardware Interfaces,0.0074,7.8,904,5.1
+Topic 1,Graphics Cards and Display Hardware,0.0061,6.4,844,4.8

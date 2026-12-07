@@ -1,0 +1,11 @@
+Topic_ID,Topic,Label,Top_10_Words,Top_Word_Weights
+0,Topic 0,General Chat and Everyday Opinion,"like, get, one, would, think, good, car, thing, time, much","1.082, 0.998, 0.862, 0.813, 0.808, 0.759, 0.722, 0.679, 0.652, 0.622"
+1,Topic 1,Graphics Cards and Display Hardware,"card, video, monitor, driver, color, bus, bit, mode, vga, board","1.929, 0.921, 0.844, 0.799, 0.593, 0.489, 0.468, 0.426, 0.424, 0.415"
+2,Topic 2,Sports Teams and Seasons,"game, team, player, year, play, last, season, hockey, win, baseball","1.702, 1.010, 0.673, 0.622, 0.526, 0.504, 0.495, 0.478, 0.468, 0.414"
+3,Topic 3,General Help and Polite Requests,"thanks, anyone, know, advance, would, please, help, could, appreciated, looking","1.676, 1.417, 1.146, 0.709, 0.620, 0.510, 0.424, 0.422, 0.369, 0.368"
+4,Topic 4,Windows and Software Applications,"window, file, program, do, using, run, problem, application, use, version","1.512, 1.173, 0.732, 0.601, 0.426, 0.403, 0.395, 0.392, 0.389, 0.379"
+5,Topic 5,"Email, Classifieds, and Offers","edu, please, mail, email, sale, send, address, offer, interested, new","1.040, 1.039, 0.903, 0.657, 0.632, 0.503, 0.484, 0.483, 0.476, 0.404"
+6,Topic 6,Religion and Christian Beliefs,"god, christian, jesus, say, believe, bible, one, people, christ, belief","1.324, 0.761, 0.623, 0.581, 0.576, 0.491, 0.450, 0.447, 0.431, 0.422"
+7,Topic 7,Cryptography and Clipper Chip Policy,"key, chip, clipper, encryption, system, phone, use, algorithm, number, escrow","1.067, 0.868, 0.534, 0.528, 0.524, 0.472, 0.447, 0.404, 0.355, 0.346"
+8,Topic 8,"Politics, Law, and International Conflicts","people, state, government, right, israel, armenian, gun, law, war, child","0.622, 0.512, 0.511, 0.411, 0.368, 0.365, 0.362, 0.358, 0.340, 0.337"
+9,Topic 9,Storage Drives and Hardware Interfaces,"drive, disk, scsi, hard, ide, floppy, controller, mac, meg, system","1.637, 0.659, 0.612, 0.547, 0.413, 0.406, 0.401, 0.260, 0.237, 0.200"
