@@ -203,7 +203,7 @@ if section == "Task A: Dataset Overview":
 
   st.markdown(
       """
-      * **Data Cleaning:** Removed `12` exact duplicate rows (`41,188` -> `41,172` records) and engineered the binary `previously_contacted` indicator from `pdays = 999`.
+      * **Data Cleaning:** Removed 12 exact duplicate rows and four zero-duration calls, leaving 41,172 records and engineered the binary `previously_contacted` indicator from `pdays = 999`.
       * **Dimensionality Reduction (PCA):** Standardised `9` numerical features and retained `6` principal components (`PC1`–`PC6`) preserving `94.93%` of total variance.
       * **Clustering:** Applied K-Means (`k = 6`) on `PC1`–`PC6` to segment clients into `6` actionable behavioural/macroeconomic profiles.
       """
@@ -624,39 +624,43 @@ elif section == "Task B: Dataset Overview":
   k4.metric("Selected NMF Topics", "10")
 
   st.markdown("### Preprocessing & Quality Summary")
+  st.markdown("#### Quality Checks Before Record Filtering")
+  st.caption(
+      "These checks overlap: a post can be empty, duplicated, or short at the same time. "
+      "The counts describe issues detected, not separate numbers of posts removed. "
+      "Posts with special symbols are normalised rather than automatically discarded."
+  )
+  quality_df = pd.DataFrame([
+      {"Quality Check": "Empty / Whitespace Posts", "Records Flagged": 515},
+      {"Quality Check": "Duplicate Text Rows", "Records Flagged": 559},
+      {"Quality Check": "Short Raw Posts (<10 words)", "Records Flagged": 1054},
+      {"Quality Check": "Posts with Special Symbols", "Records Flagged": 14247},
+  ])
+  st.dataframe(quality_df, use_container_width=True)
+
+  st.markdown("#### Records Remaining After Preprocessing")
   prep_df = pd.DataFrame([
       {
-          "Stage / Check": "Empty / Whitespace Posts",
-          "Count": 515,
-          "Action Taken": "Removed before deduplication and length filtering",
+          "Stage": "Original dataset",
+          "Records Remaining": 18846,
+          "Records Removed at This Stage": 0,
       },
       {
-          "Stage / Check": "Duplicate Posts",
-          "Count": 559,
-          "Action Taken": "Dropped duplicate raw texts to prevent topic bias",
+          "Stage": "Remove empty text, deduplicate stripped text, and keep >=10 raw words",
+          "Records Remaining": 17737,
+          "Records Removed at This Stage": 1109,
       },
       {
-          "Stage / Check": "Short Raw Posts (<10 words)",
-          "Count": 1054,
-          "Action Taken": "Filtered out sparse entries with low topical signal",
-      },
-      {
-          "Stage / Check": "Posts with Special Symbols",
-          "Count": 14247,
-          "Action Taken": (
-              "Lowercased, stripped URLs/punctuation/symbols, tokenized"
-          ),
-      },
-      {
-          "Stage / Check": "Stopwords, Lemmatization & Min Length",
-          "Count": 17646,
-          "Action Taken": (
-              "Removed English stopwords & tokens <=2 chars, lemmatized,"
-              " kept >=5 clean words"
-          ),
+          "Stage": "Normalise, tokenise, remove stopwords/short tokens, lemmatise, and keep >=5 clean words",
+          "Records Remaining": 17646,
+          "Records Removed at This Stage": 91,
       },
   ])
   st.dataframe(prep_df, use_container_width=True)
+  st.caption(
+      "A total of 1,200 records were removed. The remaining 17,646 documents "
+      "were represented using a 3,000-term TF-IDF matrix for NMF."
+  )
 
   if SAMPLE_PATH.exists():
     st.markdown("### Sample Records Preview")
